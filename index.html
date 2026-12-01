@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاکس‌ری — دانلود برای اندروید، ویندوز، لینوکس و مک</title>
+<meta name="description" content="فاکس‌ری یک کلاینت سبک و متن‌باز برای اتصال به سرورهای Firefox VPN است. دانلود نسخهٔ اندروید، ویندوز، لینوکس، مک و iOS.">
+<meta name="theme-color" content="#f6f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://block-p.github.io/foxray/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فاکس‌ری — اتصال ساده به سرورهای Firefox VPN">
+<meta property="og:description" content="برنامهٔ سبک و متن‌باز برای اندروید، ویندوز، لینوکس، مک و iOS. دانلود مستقیم از گیت‌هاب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='19'%20fill='%23a8ed68'/%3E%3Cpath%20fill='%23101311'%20d='M37.8%2013.5c-8.7%200-13.2%204.4-13.2%2012.8v2.2h-5.3v7h5.3v15h8.1v-15h8.6v-7h-8.6v-2.1c0-3.7%201.7-5.5%205.4-5.5h3.2v-7.1c-1.2-.2-2.3-.3-3.5-.3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f2;
+    --surface:#ffffff;
+    --surface-2:#fbfcf8;
+    --ink:#101311;
+    --muted:#59625a;
+    --line:#e2e6da;
+    --line-strong:#ccd4c3;
+    --accent:#a8ed68;
+    --accent-ink:#3f6c15;
+    --accent-soft:#ecfbd9;
+    --shadow:0 24px 60px -32px rgba(16,19,17,.32);
+    --r:20px;
+    --font:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0f0b;
+      --surface:#141812;
+      --surface-2:#181d15;
+      --ink:#eef3e6;
+      --muted:#a3ac9b;
+      --line:#252b20;
+      --line-strong:#39442f;
+      --accent:#a8ed68;
+      --accent-ink:#c9f89d;
+      --accent-soft:#1e2717;
+      --shadow:0 24px 60px -32px rgba(0,0,0,.75);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#101311}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  .wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:24px}
+  .skip{
+    position:absolute;inset-inline-start:16px;top:-80px;z-index:100;
+    background:var(--accent);color:#101311;padding:10px 16px;border-radius:12px;
+    font-weight:700;transition:top .2s;
+  }
+  .skip:focus{top:12px}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:20px;letter-spacing:-.01em}
+  .brand svg{width:36px;height:36px;border-radius:11px}
+  .nav-links{display:flex;align-items:center;gap:24px;margin-inline-start:12px;font-size:14.5px;font-weight:500;color:var(--muted)}
+  .nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+  .nav-links a:hover{color:var(--ink);border-color:var(--accent)}
+  .gh{
+    margin-inline-start:auto;display:grid;place-items:center;
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);transition:border-color .15s,transform .15s;
+  }
+  .gh:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .gh svg{width:20px;height:20px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;
+    padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px);
+  }
+  .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.06s}
+  .hero-copy>*:nth-child(3){animation-delay:.12s}
+  .hero-copy>*:nth-child(4){animation-delay:.18s}
+  .hero-copy>*:nth-child(5){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);font-size:13px;font-weight:500;color:var(--muted);
+    box-shadow:0 1px 0 rgba(16,19,17,.02);
+  }
+  .pill b{color:var(--ink);font-weight:700}
+  .dot{width:8px;height:8px;border-radius:50%;background:#5fbf23;box-shadow:0 0 0 4px color-mix(in srgb,#5fbf23 18%,transparent)}
+  h1{
+    margin:.32em 0 .28em;
+    font-size:clamp(2.45rem,5.2vw,4.1rem);
+    line-height:1.32;font-weight:900;letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  .hl{color:var(--accent-ink);position:relative;white-space:nowrap}
+  .hl::after{
+    content:"";position:absolute;inset-inline:-2px;bottom:.06em;height:.16em;
+    background:var(--accent);border-radius:999px;z-index:-1;opacity:.85;
+  }
+  .lead{
+    max-width:35em;margin:0 0 30px;
+    font-size:clamp(1rem,1.35vw,1.12rem);line-height:2.05;color:var(--muted);
+  }
+  .lead b{color:var(--ink);font-weight:700}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    height:54px;padding-inline:24px;border-radius:15px;
+    font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+    border:1px solid transparent;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;
+  }
+  .btn svg{width:19px;height:19px}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .btn.primary{background:var(--accent);color:#101311;box-shadow:0 14px 30px -16px rgba(95,155,45,.8)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 36px -18px rgba(95,155,45,.85)}
+  .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .fine{
+    display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;
+    font-size:13px;color:var(--muted);
+  }
+  .fine li{display:flex;align-items:center;gap:7px}
+  .fine svg{width:15px;height:15px;color:var(--accent-ink);flex:none}
+
+  .hero-art{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding-block:14px}
+  .halo{
+    position:absolute;top:0;inset-inline:0;margin-inline:auto;width:min(430px,100%);
+    aspect-ratio:1;border-radius:50%;z-index:0;
+    background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 68%);
+    filter:blur(26px);pointer-events:none;
+  }
+  .tile{
+    position:relative;z-index:1;
+    width:clamp(230px,25vw,310px);aspect-ratio:1;border-radius:29%;
+    background:linear-gradient(145deg,#b8f585,var(--accent) 55%,#8fdc4d);
+    display:grid;place-items:center;
+    box-shadow:0 40px 80px -40px rgba(63,108,21,.7),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .tile::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 90% at 25% 10%,rgba(255,255,255,.5),transparent 55%);
+  }
+  .tile svg{width:50%;height:50%;position:relative;z-index:1}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:330px}
+  .chips span{
+    font-size:12px;font-weight:500;color:var(--muted);
+    padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  }
+
+  /* ---------- sections ---------- */
+  section{scroll-margin-top:90px}
+  .sec{padding-block:clamp(58px,8vw,86px)}
+  .sec-head{max-width:640px;margin-bottom:34px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--accent-ink);
+    margin-bottom:10px;
+  }
+  .eyebrow .dot{width:7px;height:7px;box-shadow:0 0 0 3px color-mix(in srgb,#5fbf23 15%,transparent)}
+  h2{margin:0 0 10px;font-size:clamp(1.65rem,3vw,2.3rem);font-weight:900;line-height:1.45;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--muted);font-size:15px;line-height:2}
+
+  /* downloads */
+  .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{
+    display:flex;flex-direction:column;gap:14px;
+    padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r);
+    background:var(--surface);
+    transition:border-color .18s,transform .18s,box-shadow .18s;
+  }
+  .card:hover{border-color:var(--line-strong);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card-top{display:flex;align-items:center;gap:12px}
+  .ico{
+    flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
+    background:var(--accent-soft);color:var(--accent-ink);
+  }
+  .ico svg{width:22px;height:22px}
+  .card h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.5;display:flex;align-items:center;gap:7px}
+  .card .meta{margin:1px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .you{
+    display:none;font-size:10.5px;font-weight:700;color:#101311;background:var(--accent);
+    padding:2px 7px;border-radius:999px;line-height:1.6;
+  }
+  .card.is-you .you{display:inline-block}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+  .size{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dl{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13.5px;font-weight:700;color:var(--ink);
+    padding:8px 12px;border-radius:11px;border:1px solid var(--line);
+    background:var(--surface-2);transition:background .15s,border-color .15s;
+  }
+  .dl:hover{background:var(--accent);border-color:var(--accent);color:#101311}
+  .dl svg{width:15px;height:15px}
+  .mini{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+  .mini:hover{color:var(--ink)}
+  .hint{margin:0;font-size:12px;color:var(--muted);line-height:1.7;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .note{
+    margin:18px 0 0;font-size:12.5px;color:var(--muted);
+    display:flex;gap:8px;align-items:flex-start;line-height:1.9;
+  }
+  .note svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--accent-ink)}
+
+  /* features */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .feat{padding:22px 20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+  .feat .ico{width:40px;height:40px;border-radius:12px;margin-bottom:14px}
+  .feat .ico svg{width:20px;height:20px}
+  .feat h3{margin:0 0 6px;font-size:15.5px;font-weight:700}
+  .feat p{margin:0;font-size:13.5px;line-height:1.95;color:var(--muted)}
+
+  /* install */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px dashed var(--line-strong);border-radius:var(--r);background:transparent}
+  .step .n{
+    flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;
+    background:var(--accent);color:#101311;font-weight:900;font-size:14px;
+  }
+  .step h3{margin:2px 0 2px;font-size:15px;font-weight:700}
+  .step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+  .acc{border-top:1px solid var(--line)}
+  .acc:last-child{border-bottom:1px solid var(--line)}
+  .acc summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
+    padding:19px 4px;font-weight:700;font-size:16px;
+  }
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary::after{
+    content:"+";margin-inline-start:auto;font-size:24px;font-weight:400;line-height:1;
+    color:var(--muted);transition:transform .2s;
+  }
+  .acc[open] summary::after{transform:rotate(45deg)}
+  .acc .tagline{margin-inline-start:6px;font-size:11.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .acc summary:hover{color:var(--accent-ink)}
+  .acc-body{padding:0 4px 24px;max-width:72ch;font-size:14px;line-height:2.05;color:var(--muted)}
+  .acc-body p{margin:0 0 10px}
+  .acc-body p:last-child{margin-bottom:0}
+  .acc-body strong{color:var(--ink);font-weight:700}
+  .acc-body ol,.acc-body ul{margin:0 0 12px;padding-inline-start:20px}
+  .acc-body li{margin-bottom:4px}
+  pre{
+    direction:ltr;text-align:left;margin:12px 0;
+    background:#101311;color:#dff5c8;border:1px solid #23291f;
+    padding:14px 16px;border-radius:13px;overflow-x:auto;
+    font-size:13px;line-height:1.8;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  pre code{white-space:pre}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px}
+  .callout{
+    border:1px solid var(--line);border-inline-start:3px solid var(--accent);
+    background:var(--surface);border-radius:12px;padding:12px 14px;margin-top:14px;
+    font-size:13px;line-height:1.9;
+  }
+
+  /* faq */
+  .faq .acc summary{font-size:15px}
+  .faq .acc-body{color:var(--muted)}
+
+  /* footer */
+  .foot{border-top:1px solid var(--line);padding-block:40px 56px;margin-top:20px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{display:flex;gap:12px;align-items:flex-start;max-width:340px}
+  .foot-brand svg{width:34px;height:34px;border-radius:10px;flex:none}
+  .foot-brand b{display:block;font-size:15px;font-weight:700}
+  .foot-brand span{display:block;font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:2px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--muted)}
+  .foot-links a{border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+  .foot-links a:hover{color:var(--ink);border-color:var(--accent)}
+  .foot-bottom{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+    font-size:11.5px;color:var(--muted);
+  }
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:36px;text-align:start}
+    .hero-art{order:-1;padding-block:0}
+    .tile{width:min(210px,56vw)}
+    .chips{max-width:none}
+    .lead{max-width:none}
+    .dl-grid,.feat-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .wrap{padding-inline:18px}
+    .nav-links{display:none}
+    .nav{height:62px}
+    .hero{padding-top:36px}
+    .tile{width:min(180px,52vw);border-radius:26%}
+    .hero-art{gap:18px}
+    .dl-grid,.feat-grid,.steps{grid-template-columns:1fr}
+    .cta .btn{flex:1 1 auto}
+    .sec-head{margin-bottom:24px}
+    .card{padding:18px}
+    .foot-top{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+
+<header class="site-head">
+  <nav class="nav wrap" aria-label="منوی اصلی">
+    <a class="brand" href="#top" aria-label="فاکس‌ری، صفحهٔ اصلی">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="19" fill="#a8ed68"/><path fill="#101311" d="M37.8 13.5c-8.7 0-13.2 4.4-13.2 12.8v2.2h-5.3v7h5.3v15h8.1v-15h8.6v-7h-8.6v-2.1c0-3.7 1.7-5.5 5.4-5.5h3.2v-7.1c-1.2-.2-2.3-.3-3.5-.3Z"/></svg>
+      <span>فاکس‌ری</span>
+    </a>
+    <div class="nav-links">
+      <a href="#download">دانلود</a>
+      <a href="#features">امکانات</a>
+      <a href="#install">راهنمای نصب</a>
+      <a href="#faq">سؤال‌ها</a>
+    </div>
+    <a class="gh" href="https://github.com/block-p" target="_blank" rel="noopener" aria-label="گیت‌هاب">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot" aria-hidden="true"></span> نسخهٔ <b dir="ltr" data-version>0.1.13</b> منتشر شد</span>
+      <h1 id="hero-title">ساده وصل شو،<br><span class="hl">هر جا</span> که هستی.</h1>
+      <p class="lead">فاکس‌ری یک برنامهٔ <b>سبک و متن‌باز</b> است که با حساب فایرفاکس تو را به سرورهای Firefox VPN وصل می‌کند — روی گوشی، لپ‌تاپ و حتی تلویزیون.</p>
+      <div class="cta">
+        <a class="btn primary" id="main-dl" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span id="main-dl-label">دانلود برای دستگاه من</span>
+        </a>
+        <a class="btn ghost" href="#install">راهنمای نصب</a>
+      </div>
+      <ul class="fine">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> متن‌باز</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> بدون تبلیغ</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> حساب فایرفاکس کافی است</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="tile">
+        <svg viewBox="0 0 64 64"><path fill="#101311" d="M37.8 13.5c-8.7 0-13.2 4.4-13.2 12.8v2.2h-5.3v7h5.3v15h8.1v-15h8.6v-7h-8.6v-2.1c0-3.7 1.7-5.5 5.4-5.5h3.2v-7.1c-1.2-.2-2.3-.3-3.5-.3Z"/></svg>
+      </div>
+      <div class="chips">
+        <span>Android</span><span>iOS</span><span>Windows</span><span>macOS</span><span>Linux</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div style="height:1px;background:var(--line)"></div></div>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> دانلود</span>
+        <h2>نسخهٔ مناسب خودت را بردار</h2>
+        <p>همهٔ فایل‌ها از آخرین نسخهٔ رسمی در گیت‌هاب دانلود می‌شوند. اگر لینک مستقیم باز نشد، صفحهٔ نسخه‌ها همیشه در دسترس است.</p>
+      </div>
+
+      <div class="dl-grid" id="dl-grid">
+        <article class="card" data-platform="android">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <div>
+              <h3>اندروید <span class="you">برای دستگاه شما</span></h3>
+              <p class="meta">گوشی، تبلت و Android TV</p>
+            </div>
+          </div>
+          <p class="hint">اندروید ۸ به بالا</p>
+          <div class="card-foot">
+            <span class="size" data-size="android">۳۱ مگابایت</span>
+            <a class="dl" data-dl="android" href="https://github.com/block-p/foxray-releases/releases/latest" aria-label="دانلود نسخهٔ اندروید">
+              دانلود <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-platform="windows">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></span>
+            <div>
+              <h3>ویندوز <span class="you">برای دستگاه شما</span></h3>
+              <p class="meta">نسخهٔ نصب‌شدنی، ۶۴ بیتی</p>
+            </div>
+          </div>
+          <p class="hint">ویندوز ۱۰ و ۱۱</p>
+          <div class="card-foot">
+            <span class="size" data-size="windows">۹ مگابایت</span>
+            <a class="dl" data-dl="windows" href="https://github.com/block-p/foxray-releases/releases/latest" aria-label="دانلود نسخهٔ ویندوز">
+              دانلود <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-platform="linux">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m6.5 9 3 3-3 3"/><path d="M12.5 15H17"/></svg></span>
+            <div>
+              <h3>لینوکس <span class="you">برای دستگاه شما</span></h3>
+              <p class="meta">بستهٔ DEB، ۶۴ بیتی</p>
+            </div>
+          </div>
+          <p class="hint">دبیان و اوبونتو <a class="mini" data-dl="linuxArm" href="https://github.com/block-p/foxray-releases/releases/latest">نسخهٔ ARM64</a></p>
+          <div class="card-foot">
+            <span class="size" data-size="linux">۱۳ مگابایت</span>
+            <a class="dl" data-dl="linux" href="https://github.com/block-p/foxray-releases/releases/latest" aria-label="دانلود نسخهٔ لینوکس">
+              دانلود <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-platform="mac">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19"/></svg></span>
+            <div>
+              <h3>مک <span class="you">برای دستگاه شما</span></h3>
+              <p class="meta">اپل سیلیکون و اینتل</p>
+            </div>
+          </div>
+          <p class="hint">فعلاً حالت پروکسی <a class="mini" data-dl="macIntel" href="https://github.com/block-p/foxray-releases/releases/latest">نسخهٔ اینتل</a></p>
+          <div class="card-foot">
+            <span class="size" data-size="mac">۶ مگابایت</span>
+            <a class="dl" data-dl="mac" href="https://github.com/block-p/foxray-releases/releases/latest" aria-label="دانلود نسخهٔ مک">
+              دانلود <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-platform="ios">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5h3"/><path d="M11 18.5h2"/></svg></span>
+            <div>
+              <h3>iOS <span class="you">برای دستگاه شما</span></h3>
+              <p class="meta">آیفون و آیپد</p>
+            </div>
+          </div>
+          <p class="hint">فایل بدون امضا</p>
+          <div class="card-foot">
+            <span class="size" data-size="ios">۴ مگابایت</span>
+            <a class="dl" data-dl="ios" href="https://github.com/block-p/foxray-releases/releases/latest" aria-label="دانلود نسخهٔ iOS">
+              دانلود <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+            <div>
+              <h3>همهٔ فایل‌ها</h3>
+              <p class="meta">چک‌سام، نسخه‌های قدیمی و فایل‌های سازگاری</p>
+            </div>
+          </div>
+          <p class="hint">برای بررسی و دانلود دستی</p>
+          <div class="card-foot">
+            <span class="size">گیت‌هاب</span>
+            <a class="dl" href="https://github.com/block-p/foxray-releases/releases/latest" target="_blank" rel="noopener">
+              دیدن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>این صفحه لینک‌ها را از آخرین ریلیز گیت‌هاب می‌گیرد. حجم‌ها تقریبی‌اند و شمارهٔ نسخهٔ دسکتاپ ممکن است با اندروید فرق کند.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="features" style="background:var(--surface-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> امکانات</span>
+        <h2>چیزهایی که کار را راحت می‌کنند</h2>
+        <p>بدون تنظیمات پیچیده. وصل می‌شوی و مشغول کارت می‌شوی؛ اگر خواستی، همه‌چیز را هم می‌توانی دستی کنترل کنی.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span>
+          <h3>اتصال سریع</h3>
+          <p>سریع‌ترین سرور را پیدا می‌کند و با یک کلیک وصل می‌شوی.</p>
+        </article>
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>
+          <h3>انتخاب کشور</h3>
+          <p>خودت تصمیم می‌گیری از کدام کشور وصل شوی؛ پرچم‌ها هم در نوار وضعیت معلوم‌اند.</p>
+        </article>
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5"/><path d="M8 12c4 0 4-6 8-6h4"/><path d="M8 12c4 0 4 6 8 6h4"/><path d="m17 3 3 3-3 3"/><path d="m17 15 3 3-3 3"/></svg></span>
+          <h3>تونل یا پروکسی</h3>
+          <p>کل سیستم از VPN برود، یا فقط برنامه‌هایی که خودت انتخاب می‌کنی.</p>
+        </article>
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>مسدودسازی تبلیغات</h3>
+          <p>فهرست‌های شناخته‌شدهٔ HaGeZi تبلیغ و بدافزار را می‌بندند.</p>
+        </article>
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="2.2" fill="currentColor" stroke="none"/></svg></span>
+          <h3>قواعد مسیریابی</h3>
+          <p>برای هر دامنه یا آی‌پی مشخص کن مستقیم برود، مسدود شود یا از VPN.</p>
+        </article>
+        <article class="feat">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></span>
+          <h3>کنترل بیشتر</h3>
+          <p>Kill Switch و اجرای یک برنامهٔ خاص در شبکهٔ جدا — فعلاً روی لینوکس.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> راهنمای نصب</span>
+        <h2>سه قدم تا اتصال</h2>
+        <p>فایل را دانلود کن، نصب کن، با حساب فایرفاکس وارد شو. جزئیات هر سیستم را باز کن.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="n">۱</span><div><h3>دانلود کن</h3><p>فایل مناسب دستگاهت را از بالا بگیر.</p></div></div>
+        <div class="step"><span class="n">۲</span><div><h3>نصب کن</h3><p>اگر سیستم هشدار داد، جزئیات همان سیستم را بخوان.</p></div></div>
+        <div class="step"><span class="n">۳</span><div><h3>وصل شو</h3><p>وارد حساب فایرفاکس شو، کشور را انتخاب کن و Connect را بزن.</p></div></div>
+      </div>
+
+      <div>
+        <details class="acc" open>
+          <summary>اندروید <span class="tagline">APK</span></summary>
+          <div class="acc-body">
+            <ol>
+              <li>فایل <strong>foxray-android</strong> را دانلود کن.</li>
+              <li>فایل را باز کن؛ اگر پیام «نصب از منابع ناشناس» آمد، برای همان برنامه اجازه بده.</li>
+              <li>فاکس‌ری را باز کن، با حساب فایرفاکس وارد شو و بعد از انتخاب کشور، دکمهٔ اتصال را بزن.</li>
+            </ol>
+            <p>اندروید باید ۸.۰ یا جدیدتر باشد. روی تلویزیون‌های اندرویدی هم نصب می‌شود و با ریموت کار می‌کند.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>ویندوز <span class="tagline">EXE</span></summary>
+          <div class="acc-body">
+            <ol>
+              <li>فایل <strong>setup.exe</strong> را اجرا کن.</li>
+              <li>اگر SmartScreen هشدار داد، <span class="kbd">More info</span> و بعد <span class="kbd">Run anyway</span> را بزن.</li>
+              <li>برنامه را باز کن و با حساب فایرفاکس وارد شو.</li>
+            </ol>
+            <p>برای حالت تونل، ویندوز یک بار اجازهٔ مدیر (UAC) می‌خواهد تا آداپتور شبکه ساخته شود. نسخهٔ پرتابل (بدون نصب) هم در همان صفحهٔ ریلیز هست.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>لینوکس <span class="tagline">DEB</span></summary>
+          <div class="acc-body">
+            <p>بستهٔ دبیان را دانلود کن و از ترمینال نصبش کن؛ یا روی فایل دوبار کلیک کن تا نصب‌کنندهٔ گرافیکی باز شود.</p>
+            <pre dir="ltr"><code>sudo apt install ./foxray-linux-x86_64-*.deb</code></pre>
+            <p>برای سیستم‌های ARM64 از لینک «نسخهٔ ARM64» استفاده کن. حالت تونل با نصب یک helper مخصوص root کار می‌کند و هنگام نصب، تأیید Polkit می‌خواهد.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>مک <span class="tagline">ZIP</span></summary>
+          <div class="acc-body">
+            <ol>
+              <li>فایل ZIP مناسب پردازنده‌ات را بگیر: اپل سیلیکون (M1 به بعد) یا اینتل.</li>
+              <li>فایل را باز کن و <strong>Foxray</strong> را به پوشهٔ Applications بکش.</li>
+              <li>بار اول روی برنامه راست‌کلیک و <span class="kbd">Open</span> را بزن؛ چون برنامه امضای تجاری ندارد، باز کردن معمولی ممکن است بلاک شود.</li>
+            </ol>
+            <p>در این نسخه مک فقط حالت <strong>Proxy</strong> فعال است. برای DNS از گزینهٔ socks5h استفاده کن.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>iOS <span class="tagline">IPA</span></summary>
+          <div class="acc-body">
+            <p>فایل IPA <strong>امضا نشده</strong> است و مستقیم روی آیفون نصب نمی‌شود. با ابزاری مثل AltStore یا Sideloadly و حساب اپل خودت نصبش کن.</p>
+            <p>برای اینکه VPN کار کند، برنامه باید با پروفایل امضاشده و مجوز <span class="kbd" dir="ltr">Network Extension</span> ساخته شده باشد؛ نصب معمولی با حساب رایگان اپل معمولاً کافی نیست.</p>
+            <div class="callout">اگر فقط می‌خواهی برنامه را ببینی، نسخهٔ شبیه‌ساز در مخزن iOS هست؛ اتصال واقعی به دستگاه و امضای معتبر نیاز دارد.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq" id="faq" style="background:var(--surface-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> سؤال‌های پرتکرار</span>
+        <h2>چند سؤال کوتاه</h2>
+      </div>
+      <div>
+        <details class="acc">
+          <summary>برای استفاده باید حساب فایرفاکس داشته باشم؟</summary>
+          <div class="acc-body"><p>بله. فاکس‌ری خودش سرور ندارد؛ با حساب فایرفاکس وارد می‌شوی و از سرورهای Mozilla VPN استفاده می‌کنی. موزیلا باید برای حساب تو مجوز VPN صادر کرده باشد.</p></div>
+        </details>
+        <details class="acc">
+          <summary>اطلاعات من جایی فرستاده می‌شود؟</summary>
+          <div class="acc-body"><p>ترافیک از تونل سرورهای موزیلا عبور می‌کند. برای نمایش IP و موقعیت تقریبی، برنامه به سرویس تشخیص IP درخواست می‌زند؛ اطلاعات حساب به این سرویس فرستاده نمی‌شود. کد برنامه متن‌باز است و می‌توانی خودت بررسی‌اش کنی.</p></div>
+        </details>
+        <details class="acc">
+          <summary>چرا ویندوز یا مک هشدار امنیتی می‌دهد؟</summary>
+          <div class="acc-body"><p>چون بیلدها امضای تجاری و notarization ندارند. فایل را فقط از همین صفحه یا مخزن رسمی گیت‌هاب دانلود کن و در صورت تمایل، چک‌سام SHA-256 را با فایل <span class="kbd" dir="ltr">SHA256SUMS</span> مقایسه کن.</p></div>
+        </details>
+        <details class="acc">
+          <summary>Foxhole چه فرقی با Foxray دارد؟</summary>
+          <div class="acc-body"><p>Foxhole نام قبلی همین پروژه است. نسخه‌های جدید با نام Foxray منتشر می‌شوند و نسخه‌های قدیمی از طریق فایل‌های سازگاری می‌توانند به‌روزرسانی شوند.</p></div>
+        </details>
+        <details class="acc">
+          <summary>روی مک می‌شود کل سیستم را تونل کرد؟</summary>
+          <div class="acc-body"><p>در این نسخه نه؛ مک فعلاً فقط حالت پروکسی دارد. روی لینوکس و ویندوز حالت تونل کامل وجود دارد.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="19" fill="#a8ed68"/><path fill="#101311" d="M37.8 13.5c-8.7 0-13.2 4.4-13.2 12.8v2.2h-5.3v7h5.3v15h8.1v-15h8.6v-7h-8.6v-2.1c0-3.7 1.7-5.5 5.4-5.5h3.2v-7.1c-1.2-.2-2.3-.3-3.5-.3Z"/></svg>
+        <div>
+          <b>فاکس‌ری</b>
+          <span>کلاینت متن‌باز برای اتصال به سرورهای Firefox VPN. مستقل از موزیلا.</span>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="لینک‌ها">
+        <a href="https://github.com/block-p/foxray-releases/releases/latest" target="_blank" rel="noopener">همهٔ نسخه‌ها</a>
+        <a href="https://github.com/block-p/foxray-desktop" target="_blank" rel="noopener">کد دسکتاپ</a>
+        <a href="https://github.com/block-p/foxray-android" target="_blank" rel="noopener">کد اندروید</a>
+        <a href="https://github.com/block-p/foxray-ios" target="_blank" rel="noopener">کد iOS</a>
+        <a href="https://github.com/block-p" target="_blank" rel="noopener">گیت‌هاب</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>ساخته‌شده با Rust و GPUI · مجوز در مخزن هر پلتفرم</span>
+      <span>این پروژه وابستگی رسمی به Mozilla ندارد.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var REPO = "block-p/foxray-releases";
+  var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
+  var FALLBACK = "https://github.com/" + REPO + "/releases/latest";
+
+  var RULES = {
+    android: /^foxray-android-.*\.apk$/i,
+    windows: /^foxray-windows-x86_64-.*-setup\.exe$/i,
+    linux: /^foxray-linux-x86_64-.*\.deb$/i,
+    linuxArm: /^foxray-linux-aarch64-.*\.deb$/i,
+    mac: /^foxray-macos-aarch64-.*\.zip$/i,
+    macIntel: /^foxray-macos-x86_64-.*\.zip$/i,
+    ios: /^foxray-ios-unsigned-.*\.ipa$/i
+  };
+
+  var LABELS = {
+    android: "دانلود برای اندروید",
+    windows: "دانلود برای ویندوز",
+    linux: "دانلود برای لینوکس",
+    mac: "دانلود برای مک",
+    ios: "دانلود برای iOS"
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function detectOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/Mac OS X|Macintosh/i.test(ua)) return "mac";
+    if (/Linux|X11/i.test(ua)) return "linux";
+    return null;
+  }
+
+  function formatSize(bytes) {
+    var mb = bytes / 1048576;
+    var digits = mb < 10 ? 1 : 0;
+    try {
+      return new Intl.NumberFormat("fa-IR", { maximumFractionDigits: digits }).format(mb) + " مگابایت";
+    } catch (e) {
+      return mb.toFixed(digits) + " MB";
+    }
+  }
+
+  var os = detectOS();
+  var mainBtn = $("#main-dl");
+  var mainLabel = $("#main-dl-label");
+
+  if (os && mainLabel) mainLabel.textContent = LABELS[os];
+
+  if (os) {
+    var card = $('[data-platform="' + os + '"]');
+    if (card) card.classList.add("is-you");
+  }
+
+  function apply(rel) {
+    if (!rel || !rel.assets) return;
+
+    if (rel.tag_name) {
+      var version = String(rel.tag_name).replace(/^v/i, "");
+      $$("[data-version]").forEach(function (el) { el.textContent = version; });
+    }
+
+    Object.keys(RULES).forEach(function (key) {
+      var asset = rel.assets.filter(function (a) { return RULES[key].test(a.name); })[0];
+      if (!asset) return;
+
+      $$('[data-dl="' + key + '"]').forEach(function (a) {
+        a.href = asset.browser_download_url;
+      });
+
+      $$('[data-size="' + key + '"]').forEach(function (el) {
+        el.textContent = formatSize(asset.size);
+      });
+    });
+
+    if (os && RULES[os] && mainBtn) {
+      var primary = rel.assets.filter(function (a) { return RULES[os].test(a.name); })[0];
+      if (primary) mainBtn.href = primary.browser_download_url;
+    }
+  }
+
+  if (!("fetch" in window)) return;
+
+  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+    .then(apply)
+    .catch(function () {
+      $$("[data-dl]").forEach(function (a) { a.href = FALLBACK; });
+    });
+})();
+</script>
+</body>
+</html>
