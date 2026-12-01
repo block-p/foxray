@@ -3,7 +3,7 @@
 صفحهٔ رسمی و سادهٔ دانلود Foxray: <https://block-p.github.io/foxray/>
 
 - فایل اصلی: `index.html` (بدون وابستگی به build)
-- فونت: Vazirmatn از Google Fonts
+- فونت: Vazirmatn (نسخهٔ متغیر، میزبانی‌شده در `assets/`)
 - لینک دانلودها هنگام باز شدن صفحه از آخرین ریلیز مخزن [`block-p/foxray-releases`](https://github.com/block-p/foxray-releases/releases/latest) خوانده می‌شود و در صورت خطا، به همان صفحه برمی‌گردد.
 
 ## اجرا
